@@ -2,17 +2,46 @@ const API_URL = "https://dashboard-function-834615194108.asia-south1.run.app";
 
 let globalData = [];
 
+// ✅ KEEP ONLY LATEST DUPLICATES
+function removeDuplicatesKeepLatest(data) {
+    const map = new Map();
+
+    data.forEach(event => {
+        const key = event.url || event.title;
+
+        if (!map.has(key)) {
+            map.set(key, event);
+        } else {
+            const existing = map.get(key);
+
+            const existingTime = new Date(existing.time);
+            const newTime = new Date(event.time);
+
+            if (newTime > existingTime) {
+                map.set(key, event);
+            }
+        }
+    });
+
+    return Array.from(map.values());
+}
+
 async function loadData() {
     showLoading();
     showHighlightsLoading();
 
-    const res = await fetch(API_URL);
-    const data = await res.json();
+    try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
 
-    globalData = data;
+        // ✅ REMOVE DUPLICATES (KEEP LATEST)
+        globalData = removeDuplicatesKeepLatest(data);
 
-    renderDashboard(data);
-    renderHighlights(data);
+        renderDashboard(globalData);
+        renderHighlights(globalData);
+    } catch (error) {
+        console.error("Error loading data:", error);
+    }
 }
 
 function showLoading() {
@@ -48,6 +77,13 @@ function renderDashboard(data) {
         const div = document.createElement("div");
         div.className = "card " + event.level.toLowerCase();
 
+        div.style.cursor = "pointer";
+        div.onclick = () => {
+            if (event.url) {
+                window.open(event.url, "_blank");
+            }
+        };
+
         const timestamp = new Date(event.time).toLocaleString();
 
         div.innerHTML = `
@@ -81,6 +117,13 @@ function renderHighlights(data) {
     top.forEach(event => {
         const div = document.createElement("div");
         div.className = "card high";
+
+        div.style.cursor = "pointer";
+        div.onclick = () => {
+            if (event.url) {
+                window.open(event.url, "_blank");
+            }
+        };
 
         const timestamp = new Date(event.time).toLocaleString();
 
