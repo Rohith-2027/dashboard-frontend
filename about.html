@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <title>About</title>
     <link rel="stylesheet" href="styles/home.css" />
+    <link rel="stylesheet" href="styles/about.css" />
   </head>
   <body>
     <nav>
@@ -16,12 +17,71 @@
     </nav>
 
     <section class="container">
-      <h1>About Project</h1>
-      <p>
-        This system monitors global news using GDELT and detects crisis events
-        like wars, protests, and disasters. It assigns risk scores and provides
-        alerts for supply-chain disruptions.
-      </p>
+      <h1>About Crisis Detector</h1>
+      <div class="about-sections">
+        <section class="about-section">
+          <h3>How It Works</h3>
+          <ul>
+            <li>
+              <strong>Data Ingestion:</strong> Global news articles are
+              collected continuously from trusted sources.
+            </li>
+            <li>
+              <strong>Risk Analysis:</strong> Each event is scored using keyword
+              analysis and threat indicators.
+            </li>
+            <li>
+              <strong>Language Normalization:</strong> Non-English content is
+              translated automatically for consistency.
+            </li>
+            <li>
+              <strong>Alert Generation:</strong> High-risk events are
+              highlighted and delivered as urgent alerts.
+            </li>
+            <li>
+              <strong>Visualization:</strong> A responsive dashboard presents
+              live events by risk level.
+            </li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h3>Key Features</h3>
+          <ul>
+            <li>Real-time crisis detection across global news feeds</li>
+            <li>Automated risk scoring and alert prioritization</li>
+            <li>Multi-language support with automatic translation</li>
+            <li>Cloud-native architecture for scalability</li>
+            <li>Interactive monitoring dashboard with filters</li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h3>Technology Stack</h3>
+          <ul>
+            <li>Google Cloud Platform (GCP)</li>
+            <li>BigQuery for data storage and analytics</li>
+            <li>Cloud Functions / Cloud Run for backend services</li>
+            <li>Cloud Scheduler for automation</li>
+            <li>SendGrid for email notifications</li>
+            <li>HTML, CSS, and JavaScript for frontend experience</li>
+          </ul>
+        </section>
+
+        <section class="about-section about-summary">
+          <h3>Purpose</h3>
+          <p>
+            Crisis Detector is designed to provide early warning signals for
+            global disruptions, support better business decisions, and increase
+            visibility into real-world risks.
+          </p>
+          <p>
+            It demonstrates how real-time data processing and cloud computing
+            can be combined to build scalable, impactful solutions for crisis
+            monitoring.
+          </p>
+        </section>
+      </div>
     </section>
   </body>
 </html>
