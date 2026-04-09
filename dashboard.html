@@ -1,32 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<nav>
-    <h2>🌍 Crisis Detector</h2>
-    <div>
+    <link rel="stylesheet" href="styles/dashboard.css" />
+  </head>
+  <body>
+    <nav>
+      <h2>🌍 Crisis Detector</h2>
+      <div>
         <a href="index.html">Home</a>
         <a href="dashboard.html">Dashboard</a>
         <a href="about.html">About</a>
-    </div>
-</nav>
+      </div>
+    </nav>
 
-<section class="container">
-    <h1>Live Crisis Events</h1>
-    <div class="filters">
+    <section class="container">
+      <h1>Live Crisis Events</h1>
+      <div class="filters">
         <button onclick="filterData('ALL')">All</button>
         <button onclick="filterData('HIGH')">High</button>
         <button onclick="filterData('MEDIUM')">Medium</button>
         <button onclick="filterData('LOW')">Low</button>
-    </div>
-    <div id="events" class="cards"></div>
-</section>
+      </div>
+      <div id="events" class="cards"></div>
+    </section>
 
-<script src="script.js"></script>
-</body>
+    <script src="scripts/script.js"></script>
+  </body>
 </html>
