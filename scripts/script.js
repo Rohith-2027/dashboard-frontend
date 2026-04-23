@@ -2,7 +2,7 @@ const API_URL = "https://dashboard-function-834615194108.asia-south1.run.app";
 
 let globalData = [];
 
-// ✅ KEEP ONLY LATEST DUPLICATES
+
 function removeDuplicatesKeepLatest(data) {
     const map = new Map();
 
@@ -34,7 +34,7 @@ async function loadData() {
         const res = await fetch(API_URL);
         const data = await res.json();
 
-        // ✅ REMOVE DUPLICATES (KEEP LATEST)
+        
         globalData = removeDuplicatesKeepLatest(data);
 
         renderDashboard(globalData);
